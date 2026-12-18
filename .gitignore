@@ -1,5 +1,14 @@
-# parola bazei de date
+# configurație locală și secrete
 includes/config.php
+.env
+.env.*
+
+# fișiere temporare, jurnale și arhive
+*.log
+*.bak
+*.zip
+vendor/
+node_modules/
 
 # fișiere de sistem și de editor
 .DS_Store

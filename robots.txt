@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /sql/
+
+Sitemap: http://localhost:8888/aripi-romanesti/sitemap.xml

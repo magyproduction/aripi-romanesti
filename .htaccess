@@ -1,0 +1,48 @@
+# Configurare Apache: securitate, blocare fișiere sensibile, redirecționare HTTPS și cache static.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Redirecționare HTTP -> HTTPS (301) în producție (omisă pe localhost pentru testare MAMP)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^localhost(:[0-9]+)?$ [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1(:[0-9]+)?$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Interzice accesul direct din browser la .git, includes/ și sql/
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+  RewriteRule ^includes/ - [F,L]
+  RewriteRule ^sql/ - [F,L]
+</IfModule>
+
+# Interzice accesul la fișiere sensibile (.env, backup-uri, exporturi SQL, jurnale)
+<FilesMatch "(^\.env|\.sql$|\.bak$|\.log$|^audit\.php$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Antete HTTP de securitate
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Cache pentru fișiere statice
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 30 days"
+  ExpiresByType font/ttf "access plus 30 days"
+  ExpiresByType audio/wav "access plus 30 days"
+</IfModule>
