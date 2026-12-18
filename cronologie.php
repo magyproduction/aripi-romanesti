@@ -10,12 +10,21 @@ $exponate = db()->query(
 )->fetchAll();
 
 $titlu_pagina = 'Cronologie · Aripi românești';
+$descriere_pagina = 'Axa cronologică a celor 12 repere din istoria aviației și cosmonauticii românești, între anii 1555 și 1981.';
+$canonical_cale = 'cronologie.php';
 $pagina_curenta = 'cronologie';
 require __DIR__ . '/includes/header.php';
 ?>
   <main id="continut" class="container pagina">
+    <nav class="fir" aria-label="Fir de navigare">
+      <ol>
+        <li><a href="index.php">Acasă</a></li>
+        <li aria-current="page">Cronologie</li>
+      </ol>
+    </nav>
+
     <h1>Cronologie</h1>
-    <p>Cele <?= count($exponate) ?> exponate, de la cel mai vechi la cel mai nou.</p>
+    <p>Cele <?= count($exponate) ?> exponate, ordonate de la cel mai vechi la cel mai nou.</p>
     <ol class="cronologie">
 <?php foreach ($exponate as $x): ?>
       <li>

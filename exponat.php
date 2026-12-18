@@ -1,5 +1,5 @@
 <?php
-// Pagina exponatului: fișa completă din tabelele exponate, imagini, specificatii, persoane și surse.
+// Pagina exponatului: fișa completă, galerie cu lightbox accesibil și date structurate JSON-LD.
 require __DIR__ . '/includes/functii.php';
 
 $pdo = db();
@@ -49,10 +49,34 @@ function ani_viata(array $p): string
     return $p['an_deces'] === null ? ' (n. ' . $p['an_nastere'] . ')' : ' (' . $p['an_nastere'] . '–' . $p['an_deces'] . ')';
 }
 
-$principala = $imagini[0] ?? ['fisier' => $x['imagine_principala'], 'text_alternativ' => $x['titlu'], 'credit' => null];
+$principala = $imagini[0] ?? ['fisier' => $x['imagine_principala'], 'text_alternativ' => $x['titlu'], 'credit' => ''];
 
 $titlu_pagina = $x['titlu'] . ' · Aripi românești';
+$descriere_pagina = $x['rezumat']
+    ? $x['titlu'] . ' (' . $x['datare'] . '): ' . $x['rezumat']
+    : 'Fișa tehnică, galeria vizuală și sursele documentare pentru exponatul ' . $x['titlu'] . ' din expoziția Aripi românești.';
+if (mb_strlen($descriere_pagina) < 55) {
+    $descriere_pagina .= ' Fișă tehnică și repere din expoziția virtuală Aripi românești.';
+}
+if (mb_strlen($descriere_pagina) > 158) {
+    $descriere_pagina = rtrim(mb_substr($descriere_pagina, 0, 155)) . '…';
+}
+$canonical_cale = url_exponat($x['slug']);
+$tip_og = 'article';
 $pagina_curenta = 'colectie';
+$scripturi_extra = ['js/lightbox.js'];
+$json_ld = [
+    '@context' => 'https://schema.org',
+    '@type' => 'CreativeWork',
+    'name' => $x['titlu'],
+    'description' => $x['rezumat'] ?: $descriere_pagina,
+    'dateCreated' => (string) $x['an'],
+    'genre' => $x['sectiune'],
+    'inLanguage' => 'ro',
+    'url' => url_baza_site() . $canonical_cale,
+    'image' => url_baza_site() . ltrim($principala['fisier'], '/'),
+];
+
 require __DIR__ . '/includes/header.php';
 ?>
   <main id="continut" class="container pagina">
@@ -67,19 +91,25 @@ require __DIR__ . '/includes/header.php';
 
     <article>
       <div class="exponat-rand">
-        <figure class="galerie">
-          <img src="<?= e($principala['fisier']) ?>" alt="<?= e($principala['text_alternativ']) ?>" width="800" height="500">
-<?php if ($principala['credit']): ?>
-          <figcaption><?= e($principala['credit']) ?></figcaption>
-<?php endif; ?>
+        <div class="galerie-coloana">
+          <figure class="galerie">
+            <button id="buton-galerie-principala" class="galerie-buton" type="button" aria-label="Deschide imaginea la dimensiune mare">
+              <img id="imagine-principala" src="<?= e($principala['fisier']) ?>" alt="<?= e($principala['text_alternativ']) ?>" width="800" height="500">
+            </button>
+            <figcaption id="legenda-principala"><?= e($principala['credit'] ?? '') ?></figcaption>
+          </figure>
 <?php if (count($imagini) > 1): ?>
           <ul class="miniaturi">
-<?php foreach ($imagini as $img): ?>
-            <li><a href="<?= e($img['fisier']) ?>"><img src="<?= e($img['fisier']) ?>" alt="<?= e($img['text_alternativ']) ?>" width="800" height="500" loading="lazy"></a></li>
+<?php foreach ($imagini as $idx => $img): ?>
+            <li>
+              <a href="<?= e($img['fisier']) ?>"<?= $idx === 0 ? ' class="activa"' : '' ?> data-index="<?= $idx ?>" data-alt="<?= e($img['text_alternativ']) ?>" data-credit="<?= e($img['credit'] ?? '') ?>">
+                <img src="<?= e($img['fisier']) ?>" alt="<?= e($img['text_alternativ']) ?>" width="800" height="500" loading="lazy">
+              </a>
+            </li>
 <?php endforeach; ?>
           </ul>
 <?php endif; ?>
-        </figure>
+        </div>
 
         <div>
           <p class="eticheta-sectiune"><?= e($x['sectiune']) ?></p>
@@ -110,8 +140,10 @@ require __DIR__ . '/includes/header.php';
 
       <section class="descriere" aria-labelledby="t-despre">
         <h2 id="t-despre">Despre exponat</h2>
-<?php foreach (preg_split('/\R{2,}/', $x['descriere'] ?? '') as $paragraf): ?>
+<?php foreach (preg_split('/\R{2,}/', trim((string) ($x['descriere'] ?? ''))) as $paragraf): ?>
+<?php if ($paragraf !== ''): ?>
         <p><?= e($paragraf) ?></p>
+<?php endif; ?>
 <?php endforeach; ?>
       </section>
 
@@ -120,7 +152,7 @@ require __DIR__ . '/includes/header.php';
         <h2 id="t-surse">Surse</h2>
         <ol>
 <?php foreach ($surse as $s): ?>
-          <li><?= e($s['autor']) ?>, <?= $s['url'] ? '<a href="' . e($s['url']) . '">' . e($s['titlu']) . '</a>' : '<cite>' . e($s['titlu']) . '</cite>' ?><?= $s['an_publicare'] ? ', ' . (int) $s['an_publicare'] : '' ?></li>
+          <li><?= e($s['autor']) ?>, <?= $s['url'] ? '<a href="' . e($s['url']) . '" target="_blank" rel="noopener noreferrer">' . e($s['titlu']) . '</a>' : '<cite>' . e($s['titlu']) . '</cite>' ?><?= $s['an_publicare'] ? ', ' . (int) $s['an_publicare'] : '' ?></li>
 <?php endforeach; ?>
         </ol>
       </section>
@@ -136,4 +168,23 @@ require __DIR__ . '/includes/header.php';
 <?php endif; ?>
     </nav>
   </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-titlu" hidden>
+    <div class="lightbox-continut">
+      <div class="lightbox-bara">
+        <p id="lightbox-titlu"><?= e($principala['text_alternativ']) ?></p>
+        <button id="lightbox-inchide" class="buton-secundar" type="button">Închide (Esc)</button>
+      </div>
+      <div class="lightbox-imagine">
+        <img id="lightbox-img" src="<?= e($principala['fisier']) ?>" alt="<?= e($principala['text_alternativ']) ?>" width="800" height="500">
+      </div>
+      <div class="lightbox-jos">
+        <span id="lightbox-credit"><?= e($principala['credit'] ?? '') ?></span>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev" class="buton-secundar" type="button">← Anterior</button>
+          <button id="lightbox-next" class="buton-secundar" type="button">Următor →</button>
+        </div>
+      </div>
+    </div>
+  </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>
