@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<style>
+  .t{font:700 34px "Barlow Condensed","Arial Narrow",Arial,sans-serif;fill:#FFFFFF}
+  .s{font:600 14px "IBM Plex Mono",Menlo,monospace;fill:#EA6A35;letter-spacing:1px}
+  .lbl{font:600 13px "IBM Plex Mono",Menlo,monospace;fill:#9EC4E6}
+  .val{font:400 15px "IBM Plex Sans",Arial,sans-serif;fill:#F5F1E8}
+  .n{font:400 13px "IBM Plex Mono",Menlo,monospace;fill:#C3CAD3}
+</style>
+<rect width="800" height="500" fill="#122842"/>
+<g stroke="#2F6FA8" stroke-opacity=".2" stroke-width="1"><path d="M0 0 V500"/><path d="M40 0 V500"/><path d="M80 0 V500"/><path d="M120 0 V500"/><path d="M160 0 V500"/><path d="M200 0 V500"/><path d="M240 0 V500"/><path d="M280 0 V500"/><path d="M320 0 V500"/><path d="M360 0 V500"/><path d="M400 0 V500"/><path d="M440 0 V500"/><path d="M480 0 V500"/><path d="M520 0 V500"/><path d="M560 0 V500"/><path d="M600 0 V500"/><path d="M640 0 V500"/><path d="M680 0 V500"/><path d="M720 0 V500"/><path d="M760 0 V500"/><path d="M800 0 V500"/><path d="M0 0 H800"/><path d="M0 40 H800"/><path d="M0 80 H800"/><path d="M0 120 H800"/><path d="M0 160 H800"/><path d="M0 200 H800"/><path d="M0 240 H800"/><path d="M0 280 H800"/><path d="M0 320 H800"/><path d="M0 360 H800"/><path d="M0 400 H800"/><path d="M0 440 H800"/><path d="M0 480 H800"/></g>
+<rect x="18" y="18" width="764" height="464" fill="none" stroke="#EA6A35" stroke-opacity=".65" stroke-width="1.5"/>
+<text x="40" y="64" class="s">FIȘĂ GRAFICĂ DE DETALIU · 1974</text>
+<text x="40" y="106" class="t">IAR-93 Vultur</text>
+<line x1="40" y1="122" x2="760" y2="122" stroke="#2F6FA8" stroke-width="1.5"/>
+<g transform="translate(-15 22) scale(0.85)">
+  <circle cx="215" cy="255" r="150" fill="none" stroke="#EA6A35" stroke-opacity=".4" stroke-dasharray="5 5" stroke-width="1.5"/>
+  <line x1="40" y1="255" x2="390" y2="255" stroke="#2F6FA8" stroke-opacity=".6" stroke-dasharray="10 5"/>
+  <line x1="215" y1="90" x2="215" y2="420" stroke="#2F6FA8" stroke-opacity=".6" stroke-dasharray="10 5"/>
+  
+      <g transform="translate(215 255) rotate(-12)">
+        <path d="M-155 0 L-120 -12 L95 -14 L165 0 L95 14 L-120 12 Z" fill="#F5F1E8"/>
+        <path d="M18 -12 L-72 -106 L-44 -106 L60 -12 Z" fill="#F5F1E8"/>
+        <path d="M18 12 L-72 106 L-44 106 L60 12 Z" fill="#F5F1E8"/>
+        <path d="M-112 -9 L-156 -56 L-136 -56 L-88 -9 Z" fill="#F5F1E8"/>
+        <path d="M-112 9 L-156 56 L-136 56 L-88 9 Z" fill="#F5F1E8"/>
+        <path d="M62 -6 L112 0 L62 6 Z" fill="#EA6A35"/>
+      </g>
+</g>
+<rect x="405" y="167" width="340" height="44" rx="4" fill="#17304D" stroke="#2F6FA8" stroke-opacity=".6"/><text x="422" y="195" class="lbl">ANVERGURĂ</text><text x="545" y="195" class="val">9,30 m</text><rect x="405" y="225" width="340" height="44" rx="4" fill="#17304D" stroke="#2F6FA8" stroke-opacity=".6"/><text x="422" y="253" class="lbl">LUNGIME</text><text x="545" y="253" class="val">14,90 m</text><rect x="405" y="283" width="340" height="44" rx="4" fill="#17304D" stroke="#2F6FA8" stroke-opacity=".6"/><text x="422" y="311" class="lbl">MOTOARE</text><text x="545" y="311" class="val">2× Viper Mk.633-47</text><rect x="405" y="341" width="340" height="44" rx="4" fill="#17304D" stroke="#2F6FA8" stroke-opacity=".6"/><text x="422" y="369" class="lbl">VITEZĂ MAX.</text><text x="545" y="369" class="val">1070 km/h</text>
+<text x="40" y="464" class="n">COLECȚIA ARIPI ROMÂNEȘTI · ILUSTRAȚIE ORIGINALĂ DE AUTOR</text>
+</svg>

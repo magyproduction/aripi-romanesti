@@ -61,8 +61,14 @@ INSERT INTO exponate (id_exponat, id_categorie, titlu, slug, an, datare, tip, re
 
 INSERT INTO imagini (id_exponat, fisier, text_alternativ, credit, ordine)
 SELECT id_exponat, imagine_principala,
-       CONCAT('Ilustrație de test: ', titlu, ', ', datare),
-       'Ilustrație de test, proiect Aripi românești', 1
+       CONCAT('Planșă grafică: ', titlu, ', ', datare),
+       'Ilustrație originală de autor, Aripi românești (CC BY 4.0)', 1
+  FROM exponate;
+
+INSERT INTO imagini (id_exponat, fisier, text_alternativ, credit, ordine)
+SELECT id_exponat, REPLACE(imagine_principala, '.svg', '-plan.svg'),
+       CONCAT('Fișă tehnică de detaliu: ', titlu, ', ', datare),
+       'Schemă tehnică originală de autor, Aripi românești (CC BY 4.0)', 2
   FROM exponate;
 
 INSERT INTO specificatii (id_exponat, eticheta, valoare, ordine) VALUES
@@ -169,3 +175,14 @@ INSERT INTO surse (id_exponat, titlu, autor, url, an_publicare) VALUES
   (11, 'ROMBAC 1-11', 'Wikipedia în limba română', 'https://ro.wikipedia.org/wiki/ROMBAC_1-11', NULL),
   (12, 'IAR-99', 'Wikipedia în limba română', 'https://ro.wikipedia.org/wiki/IAR-99', NULL),
   (12, 'IAR 99', 'Wikipedia în limba engleză', 'https://en.wikipedia.org/wiki/IAR_99', NULL);
+
+-- Cont implicit pentru zona de administrare (parolă de test documentată în README: Aripi2026!)
+INSERT INTO utilizatori (email, parola_hash, nume, rol) VALUES
+  ('admin@aripi-romanesti.local', '$2y$10$Pjj.PWV601LsHtnnHsF8U.O3Rpj6RxRRYg2ep9x0ZnykMYV2lbpb.', 'Marius Gabriel Ion', 'admin');
+
+-- Mesaje inițiale în cartea de oaspeți
+INSERT INTO mesaje (nume, email, subiect, mesaj, citit) VALUES
+  ('Andrei Popescu', 'andrei.popescu@exemplu.ro', 'Felicitări pentru expoziție',
+   'Foarte interesantă selecția de exponate, în special secțiunea despre manuscrisul lui Conrad Haas și IAR-80.', 1),
+  ('Elena Ionescu', 'elena.ionescu@exemplu.ro', 'Sugestie exponat',
+   'Mi-ar plăcea să văd pe viitor și o fișă dedicată aparatelor de zbor experimentale ale lui Henri Coandă de după 1910.', 0);
